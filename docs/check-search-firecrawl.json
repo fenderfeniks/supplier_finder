@@ -1,0 +1,102 @@
+{
+  "provider": "firecrawl",
+  "region": "Екатеринбург",
+  "checks": [
+    {
+      "category": "fish",
+      "query": "рыба оптом Екатеринбург официальный сайт поставщика -site:2gis.ru -site:2gis.com -site:yandex.ru -site:jsprav.ru -site:foodsuppliers.ru -2гис -справочник -рейтинг",
+      "candidates": [
+        {
+          "url": "https://fishres.org/",
+          "domain": "fishres.org"
+        },
+        {
+          "url": "https://atlant-group.info/",
+          "domain": "atlant-group.info"
+        },
+        {
+          "url": "https://morbereg.ru/",
+          "domain": "morbereg.ru"
+        },
+        {
+          "url": "https://1ribniy.ru/",
+          "domain": "1ribniy.ru"
+        },
+        {
+          "url": "https://yopt.org/postavshiki/category/ryba/sphera/dlya-kompaniy",
+          "domain": "yopt.org"
+        },
+        {
+          "url": "https://icefish.ru/",
+          "domain": "icefish.ru"
+        }
+      ],
+      "rejections": [],
+      "elapsed_seconds": 6.7
+    },
+    {
+      "category": "packaging",
+      "query": "пищевая упаковка оптом Екатеринбург официальный сайт поставщика -site:2gis.ru -site:2gis.com -site:yandex.ru -site:jsprav.ru -site:foodsuppliers.ru -2гис -справочник -рейтинг",
+      "candidates": [
+        {
+          "url": "https://ipg-upakovka.ru/",
+          "domain": "ipg-upakovka.ru"
+        },
+        {
+          "url": "https://center-upakovki.ru/catalog/upakovka-dlya-pishchevykh-produktov/",
+          "domain": "center-upakovki.ru"
+        },
+        {
+          "url": "https://www.spack66.ru/",
+          "domain": "spack66.ru"
+        },
+        {
+          "url": "https://www.gorodpak.ru/",
+          "domain": "gorodpak.ru"
+        },
+        {
+          "url": "https://stekaplus.ru/",
+          "domain": "stekaplus.ru"
+        },
+        {
+          "url": "https://protekgroup.com/",
+          "domain": "protekgroup.com"
+        }
+      ],
+      "rejections": [],
+      "elapsed_seconds": 6.2
+    },
+    {
+      "category": "ingredients",
+      "query": "ингредиенты для пекарен оптом Екатеринбург официальный сайт поставщика -site:2gis.ru -site:2gis.com -site:yandex.ru -site:jsprav.ru -site:foodsuppliers.ru -2гис -справочник -рейтинг",
+      "candidates": [
+        {
+          "url": "https://aroma-lux.ru/",
+          "domain": "aroma-lux.ru"
+        },
+        {
+          "url": "https://alitet-ekb.ru/c/syre-konditerskoe/",
+          "domain": "alitet-ekb.ru"
+        },
+        {
+          "url": "https://beriozkafood.ru/",
+          "domain": "beriozkafood.ru"
+        },
+        {
+          "url": "https://ab-market.ru/assortiment-ab-market/",
+          "domain": "ab-market.ru"
+        },
+        {
+          "url": "https://marr.ru/catalog",
+          "domain": "marr.ru"
+        },
+        {
+          "url": "https://tkdip.ru/",
+          "domain": "tkdip.ru"
+        }
+      ],
+      "rejections": [],
+      "elapsed_seconds": 6.4
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "11995b5a-32f6-4de6-ad0f-f8ae42c2b583",
+  "cards": [
+    {
+      "domain": "morbereg.ru",
+      "website": "https://morbereg.ru/",
+      "category": "fish",
+      "requested_region": "Екатеринбург",
+      "status": "needs_review",
+      "reasons": [
+        "Название компании не подтверждено"
+      ],
+      "data": {
+        "registration_name": null,
+        "category_match": "confirmed",
+        "category_evidence": {
+          "value": "Контакты — Компания Морской Берег Екатеринбург: продажа рыбной продукции оптом и в розницу",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Контакты — Компания Морской Берег Екатеринбург: продажа рыбной продукции оптом и в розницу"
+        },
+        "region_match": "confirmed",
+        "region_evidence": {
+          "value": "Мы в Екатеринбурге",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Мы в Екатеринбурге"
+        },
+        "phones": [
+          {
+            "value": "8 (343) 318-00-10",
+            "source_url": "https://morbereg.ru/contacts/",
+            "quote": "Контакты Menu 8 (343) 318-00-10"
+          },
+          {
+            "value": "+7 982 751-55-55",
+            "source_url": "https://morbereg.ru/contacts/",
+            "quote": "Телефон +7 982 751-55-55"
+          }
+        ],
+        "emails": [
+          {
+            "value": "info@morbereg.ru",
+            "source_url": "https://morbereg.ru/contacts/",
+            "quote": "Электронный адрес info@morbereg.ru"
+          }
+        ],
+        "contact_form": {
+          "value": "https://morbereg.ru/contacts/",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Ссылка: Контакты https://morbereg.ru/contacts/"
+        },
+        "address": {
+          "value": "Екатеринбург, улица Халтурина, 69, место П-4, П-5; Екатеринбург, ЕКАД, 3-й километр, 6",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Екатеринбург, улица Халтурина, 69, место П-4, П-5 Екатеринбург, ЕКАД, 3-й километр, 6"
+        },
+        "delivery": {
+          "value": "Доставка по городу бесплатная от 3000₽; отдалённые районы — свыше 7000₽, пн-пт после 17:00, суббота после 15:00",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Доставка по городу бесплатная от 3000₽. Отдаленные районы - свыше 7000₽ осуществляется пн-пт после 17:00, суббота после 15:00."
+        },
+        "service_regions": {
+          "value": "Доставка по городу (Екатеринбург)",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Доставка по городу бесплатная от 3000₽."
+        },
+        "minimum_order": null,
+        "price": null,
+        "certificates": null
+      },
+      "checked_at": "2026-12-02T05:31:34.108753+00:00",
+      "pages": [
+        "https://morbereg.ru/",
+        "https://morbereg.ru/contacts/"
+      ],
+      "warnings": [
+        "registration_name: удалён факт без подтверждения на загруженной странице",
+        "phones: контакт не подтверждён цитатой"
+      ],
+      "extraction_model": "baidu/ernie-5.5-flash-preview:free"
+    }
+  ],
+  "errors": [
+    "fishres.org: данные не получены. Доступ запрещён robots.txt или robots.txt недоступен",
+    "atlant-group.info: данные не получены. Доступ запрещён robots.txt или robots.txt недоступен"
+  ],
+  "rounds": 1,
+  "sites_seen": 3,
+  "elapsed_seconds": 12.1,
+  "stopped_reason": "Достигнут лимит поиска. Подходящих поставщиков меньше запрошенного.",
+  "model": "openrouter/free",
+  "models_used": [
+    "baidu/ernie-5.5-flash-preview:free"
+  ],
+  "search_queries": [
+    "рыба оптом Екатеринбург официальный сайт поставщика -site:2gis.ru -site:2gis.com -site:yandex.ru -site:jsprav.ru -site:foodsuppliers.ru -2гис -справочник -рейтинг"
+  ],
+  "rejected_results": []
+}

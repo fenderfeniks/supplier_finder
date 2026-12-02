@@ -1,0 +1,161 @@
+app:
+  title: "Поставщики · сбор данных"
+  default_region: "Екатеринбург"
+  max_region_length: 100
+  default_target: 5
+  max_target: 10
+  max_notes_length: 5000
+  require_password_on_render: true
+database:
+  local_url: "sqlite:///data/suppliers.db"
+  connect_timeout_seconds: 10
+  pool_timeout_seconds: 10
+  pool_size: 3
+  sqlite_timeout_seconds: 15
+search:
+  provider: firecrawl
+  firecrawl:
+    endpoint: "https://api.firecrawl.dev/v2/search"
+    country: "RU"
+    location: "Russia"
+  duckduckgo_endpoint: "https://html.duckduckgo.com/html/"
+  region: ru-ru
+  endpoint: "https://api.tavily.com/search"
+  depth: basic
+  results_per_query: 6
+  max_rounds: 3
+  max_sites: 15
+  known_domain_api_hints: 100
+  known_domain_query_hints: 5
+  queries_per_round: 2
+  excluded_domains:
+    - wikipedia.org
+    - youtube.com
+    - vk.com
+    - avito.ru
+    - pulscen.ru
+    - tiu.ru
+    - 2gis.ru
+    - jsprav.ru
+    - foodsuppliers.ru
+    - spravka.city
+    - yandex.ru
+    - orgs.biz
+    - 2gis.com
+    - yandex.com
+    - maps.google.com
+    - google.com
+    - google.ru
+    - agroserver.ru
+    - yopt.org
+    - mapage.ru
+    - zoon.ru
+    - yell.ru
+  excluded_terms:
+    - 2гис
+    - справочник
+    - рейтинг
+  query_excluded_domains: [2gis.ru, 2gis.com, yandex.ru, jsprav.ru, foodsuppliers.ru]
+  max_result_text_chars: 2000
+  excluded_path_patterns:
+    - '^/(?:maps?|search/organizations|catalog/organizations)(?:/|$)'
+  excluded_title_patterns:
+    - '(?:^|[\s|—–-])(?:2гис|2gis)(?:\b|$)'
+    - '\b(?:каталог|справочник|рейтинг|список)\s+(?:организаци|компани|поставщик|фирм)'
+    - '\b(?:организации|компании|поставщики)\s+на\s+карте\b'
+  excluded_snippet_patterns:
+    - '\b(?:каталог|справочник)\s+(?:организаци|компани|фирм)'
+    - '\b(?:найдено|найдены)\s+\d+\s+(?:организаци|компани|поставщик)'
+    - '\b(?:организации|компании|поставщики)\s+на\s+карте\b'
+  query_templates:
+    - "{product} оптом {region} официальный сайт поставщика"
+    - "{product} оптовые поставки {region} для бизнеса"
+    - "{product} производитель доставка {region} прайс"
+    - "{product} дистрибьютор склад {region} оптовые продажи"
+    - "{product} поставщик доставка в {region} оптовый прайс"
+    - "{product} производство {region} отдел оптовых продаж"
+crawl:
+  user_agent: "SupplierResearchPrototype/0.1"
+  timeout_seconds: 12
+  max_pages_per_site: 4
+  max_response_bytes: 1500000
+  max_text_chars_per_page: 6000
+  max_redirects: 4
+  delay_seconds: 0.35
+  respect_robots: true
+  link_keywords:
+    - контакт
+    - contact
+    - достав
+    - delivery
+    - оплат
+    - payment
+    - оптов
+    - каталог
+    - catalog
+    - прайс
+    - сертифик
+llm:
+  provider: openrouter
+  base_url: "https://openrouter.ai/api/v1"
+  model: "baidu/ernie-5.5-flash-preview:free"
+  context_window_tokens: 32768
+  safety_tokens: 1024
+  chunk_chars: 6000
+  chunk_overlap_chars: 200
+  max_calls: 8
+  split_retry_depth: 1
+  min_chunk_chars: 800
+  reasoning_enabled: false
+  free_only: true
+  response_format: json_schema
+  require_parameters: true
+  temperature: 0
+  max_tokens: 5000
+  timeout_seconds: 45
+  prompt_file: "configs/prompts/extract.txt"
+runtime:
+  max_run_seconds: 240
+  api_timeout_seconds: 20
+  provider_attempts: 2
+  provider_max_response_bytes: 2000000
+  retry_delay_seconds: 1
+  lock_file: "data/collection.lock"
+  minimum_text_chars: 80
+locations:
+  data_file: "configs/data/locations_ru.json"
+  source_repo: "Alex56dev/russian_cities"
+  source_revision: "4301c3373f7630db4f94c04be2afb83a09f6f38d"
+  source_snapshot: "2026-04"
+  saved_region_limit: 1000
+  region_overrides:
+    "42": "Кемеровская область — Кузбасс"
+    "86": "Ханты-Мансийский автономный округ — Югра"
+frontend:
+  location_scroll_reset_ms: 250
+  host: "0.0.0.0"
+  port: 8501
+  max_visible_suppliers: 100
+  csv_filename: "suppliers.csv"
+  status_labels:
+    suitable: "Подходит по проверенным признакам"
+    needs_review: "Требует уточнения"
+    excluded: "Исключён"
+  run_status_labels:
+    running: "Запуск начат"
+    completed: "Завершён"
+    failed: "Прерван"
+categories:
+  fish:
+    label: "Рыба и морепродукты"
+    search_terms: ["рыба", "морепродукты", "замороженная рыба"]
+    description: "Оптовые поставки рыбы и морепродуктов для бизнеса; не рестораны и не рецепты."
+  packaging:
+    label: "Пищевая упаковка"
+    search_terms: ["пищевая упаковка", "контейнеры для еды", "упаковочная пленка для продуктов"]
+    description: "Упаковка для пищевых продуктов: контейнеры, лотки, плёнка; поставки для бизнеса."
+  ingredients:
+    label: "Ингредиенты для пекарен"
+    search_terms: ["ингредиенты для пекарен", "кондитерское сырье", "смеси для выпечки"]
+    description: "Поставки муки, кондитерских смесей, начинок и ингредиентов для пекарен и кондитерских."
+

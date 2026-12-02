@@ -1,0 +1,21 @@
+{
+  "run_id": "ca642f42-113c-4be6-b4af-4b2ec07f748a",
+  "only_new": true,
+  "known_domains_count": 1,
+  "cards": [],
+  "errors": [
+    "ipg-upakovka.ru: Извлечение: ответ модели обрезан лимитом вывода; карточка не сохранена.",
+    "rm-pack.ru: Извлечение: ответ модели обрезан лимитом вывода; карточка не сохранена.",
+    "spack66.ru: Извлечение: превышено время ожидания ответа."
+  ],
+  "rounds": 1,
+  "sites_seen": 3,
+  "elapsed_seconds": 102.2,
+  "stopped_reason": "Исчерпан бюджет времени. Доступны частичные результаты.",
+  "model": "openrouter/free",
+  "models_used": [],
+  "search_queries": [
+    "пищевая упаковка оптом Екатеринбург официальный сайт поставщика -site:2gis.ru -site:2gis.com -site:yandex.ru -site:jsprav.ru -site:foodsuppliers.ru -2гис -справочник -рейтинг"
+  ],
+  "rejected_results": []
+}

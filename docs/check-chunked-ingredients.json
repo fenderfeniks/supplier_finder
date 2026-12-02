@@ -1,0 +1,113 @@
+{
+  "url": "https://aroma-lux.ru/",
+  "category": "ingredients",
+  "status": "ok",
+  "card": {
+    "domain": "aroma-lux.ru",
+    "website": "https://aroma-lux.ru/",
+    "category": "ingredients",
+    "requested_region": "Екатеринбург",
+    "status": "suitable",
+    "reasons": [
+      "Подтверждены категория, регион и хотя бы один канал связи"
+    ],
+    "data": {
+      "registration_name": {
+        "value": "Арома-Люкс",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "Компания «Арома-Люкс» основана в 1996 году."
+      },
+      "category_match": "confirmed",
+      "category_evidence": {
+        "value": "Поставки ингредиентов и инвентаря для хлебобулочных и кондитерских производств, сегментов HoReCa, обучение",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "Поставки ингредиентов и инвентаря для хлебобулочных и кондитерских производств, сегментов HoReCa, обучение"
+      },
+      "region_match": "confirmed",
+      "region_evidence": {
+        "value": "в г. Екатеринбург наши партнёры находятся по адресам: ул. Токарей, 68",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "в г. Екатеринбург наши партнёры находятся по адресам: ул. Токарей, 68"
+      },
+      "phones": [
+        {
+          "value": "+7 (343) 288-28-78",
+          "source_url": "https://aroma-lux.ru/contacts",
+          "quote": "Единый телефон: +7 (343) 288-28-78"
+        },
+        {
+          "value": "+7 (922) 106-55-86",
+          "source_url": "https://aroma-lux.ru/contacts",
+          "quote": "+7 (343) 288-28-78 +7(922) 106-55-86"
+        }
+      ],
+      "emails": [
+        {
+          "value": "info@aroma-lux.ru",
+          "source_url": "https://aroma-lux.ru/",
+          "quote": "mailto:info@aroma-lux.ru"
+        }
+      ],
+      "contact_form": {
+        "value": "https://aroma-lux.ru/contacts",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "Ссылка: Контакты https://aroma-lux.ru/contacts"
+      },
+      "address": {
+        "value": "г. Екатеринбург, ул. Первомайская, 67 (кондитерская студия); партнёры в Екатеринбурге: ул. Токарей, 68, ул. Первомайская, 67, ул. П. Шаманова, 52",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "В обновлённой кондитерской студии по адресу: г. Екатеринбург, ул. Первомайская, 67"
+      },
+      "delivery": null,
+      "service_regions": {
+        "value": "Екатеринбург (ул. Токарей 68, ул. Первомайская 67, ул. П. Шаманова 52), Нижний Тагил (пр-т Строителей, 5), Сургут (ул. Есенина, 6)",
+        "source_url": "https://aroma-lux.ru/",
+        "quote": "в г. Екатеринбург наши партнёры находятся по адресам: ул. Токарей, 68"
+      },
+      "minimum_order": null,
+      "price": null,
+      "certificates": null
+    },
+    "checked_at": "2026-12-02T06:01:18.104230+00:00",
+    "pages": [
+      "https://aroma-lux.ru/",
+      "https://aroma-lux.ru/contacts"
+    ],
+    "warnings": [
+      "phones: контакт не подтверждён цитатой",
+      "address: удалён факт без подтверждения на загруженной странице",
+      "Карточка получена при отдельной проверке по прямой ссылке; это не результат автоматического поиска."
+    ],
+    "extraction_model": "baidu/ernie-5.5-flash-preview:free",
+    "extraction_models": [
+      "baidu/ernie-5.5-flash-preview:free"
+    ],
+    "extraction_id": "cd2b0c7d-f06e-4c59-827b-321d84413898",
+    "extraction_parts": 2
+  },
+  "loaded_pages": [
+    "https://aroma-lux.ru/",
+    "https://aroma-lux.ru/contacts"
+  ],
+  "elapsed_seconds": 14.8,
+  "calls": [
+    {
+      "part": 1,
+      "estimated_input_tokens": 18938,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 3797,
+      "completion_tokens": 729
+    },
+    {
+      "part": 2,
+      "estimated_input_tokens": 17971,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 4286,
+      "completion_tokens": 614
+    }
+  ]
+}

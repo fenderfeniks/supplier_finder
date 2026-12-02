@@ -1,0 +1,110 @@
+{
+  "url": "https://ipg-upakovka.ru/",
+  "category": "packaging",
+  "status": "ok",
+  "card": {
+    "domain": "ipg-upakovka.ru",
+    "website": "https://ipg-upakovka.ru/",
+    "category": "packaging",
+    "requested_region": "Екатеринбург",
+    "status": "needs_review",
+    "reasons": [
+      "Работу с выбранным регионом нужно уточнить",
+      "Название компании не подтверждено",
+      "Не все сведения удалось объединить; проверьте ограничения сбора"
+    ],
+    "data": {
+      "registration_name": null,
+      "category_match": "confirmed",
+      "category_evidence": {
+        "value": "Компания «АйПиДжи» (производитель пищевой одноразовой тары, упаковки для продуктов и готовой еды",
+        "source_url": "https://ipg-upakovka.ru/",
+        "quote": "Компания «АйПиДжи» (производитель пищевой одноразовой тары, упаковки для продуктов и готовой еды"
+      },
+      "region_match": "unknown",
+      "region_evidence": null,
+      "phones": [
+        {
+          "value": "+7 495 122 22 72",
+          "source_url": "https://ipg-upakovka.ru/",
+          "quote": "tel:+74951222272"
+        }
+      ],
+      "emails": [
+        {
+          "value": "info@ipg-upakovka.ru",
+          "source_url": "https://ipg-upakovka.ru/",
+          "quote": "mailto:info@ipg-upakovka.ru"
+        }
+      ],
+      "contact_form": {
+        "value": "https://ipg-upakovka.ru/kontaktnaya-informaciya",
+        "source_url": "https://ipg-upakovka.ru/",
+        "quote": "Ссылка: Контакты https://ipg-upakovka.ru/kontaktnaya-informaciya"
+      },
+      "address": {
+        "value": "Москва, Отдел продаж: 142717, Московская обл., Ленинский г.о., д. Картино, вл4с1; склад: 142714, Московская обл., Ленинский г.о., Андреевское д., влд. 31, стр. 4",
+        "source_url": "https://ipg-upakovka.ru/kontaktnaya-informaciya",
+        "quote": "Москва — Отдел продаж 142717, Московская обл., Ленинский г.о., д. Картино, вл4с1"
+      },
+      "delivery": {
+        "value": "Доставка по России; в каждом городе присутствия есть склад готовой продукции и организованная система доставки",
+        "source_url": "https://ipg-upakovka.ru/",
+        "quote": "В каждом из городов, АйПиДжи МСК имеет свой склад хранения готовой продукции и организованную систему доставки."
+      },
+      "service_regions": {
+        "value": "Центральный, Северо-Западный регионы и Южный федеральный округ; заявлена доставка по России",
+        "source_url": "https://ipg-upakovka.ru/",
+        "quote": "компания стала одним из значимых игроков на рынке упаковочных материалов в Центральном, Северо-Западном регионах и Южном федеральном округе"
+      },
+      "minimum_order": {
+        "value": "Оптовые заказы; минимальный объём для типовых SKU — от одной упаковочной единицы производителя, зависит от позиции и региона отгрузки",
+        "source_url": "https://ipg-upakovka.ru/",
+        "quote": "АйПиДжи работает с оптовыми заказами для сетей, дистрибьюторов и предприятий общественного питания. Минимальный объём зависит от конкретной позиции и региона отгрузки — для типовых SKU он составляет от одной упаковочной единицы производителя."
+      },
+      "price": null,
+      "certificates": null
+    },
+    "checked_at": "2026-12-02T05:59:18.906455+00:00",
+    "pages": [
+      "https://ipg-upakovka.ru/",
+      "https://ipg-upakovka.ru/kontaktnaya-informaciya"
+    ],
+    "warnings": [
+      "service_regions: удалён факт без подтверждения на загруженной странице",
+      "registration_name: части содержат разные значения; требуется уточнение",
+      "Карточка получена при отдельной проверке по прямой ссылке; это не результат автоматического поиска."
+    ],
+    "extraction_model": "baidu/ernie-5.5-flash-preview:free",
+    "extraction_models": [
+      "baidu/ernie-5.5-flash-preview:free"
+    ],
+    "extraction_id": "700d6102-9af1-4168-9650-0d4f5dbef13f",
+    "extraction_parts": 2
+  },
+  "loaded_pages": [
+    "https://ipg-upakovka.ru/",
+    "https://ipg-upakovka.ru/kontaktnaya-informaciya"
+  ],
+  "elapsed_seconds": 9.2,
+  "calls": [
+    {
+      "part": 1,
+      "estimated_input_tokens": 18747,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 3708,
+      "completion_tokens": 779
+    },
+    {
+      "part": 2,
+      "estimated_input_tokens": 14884,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 3286,
+      "completion_tokens": 770
+    }
+  ]
+}

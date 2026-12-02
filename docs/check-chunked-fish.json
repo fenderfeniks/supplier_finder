@@ -1,0 +1,112 @@
+{
+  "url": "https://morbereg.ru/",
+  "category": "fish",
+  "status": "ok",
+  "card": {
+    "domain": "morbereg.ru",
+    "website": "https://morbereg.ru/",
+    "category": "fish",
+    "requested_region": "Екатеринбург",
+    "status": "needs_review",
+    "reasons": [
+      "Название компании не подтверждено"
+    ],
+    "data": {
+      "registration_name": null,
+      "category_match": "confirmed",
+      "category_evidence": {
+        "value": "Поскольку наша компания является лучшим поставщиком рыбной продукции в Екатеринбурге",
+        "source_url": "https://morbereg.ru/",
+        "quote": "Поскольку наша компания является лучшим поставщиком рыбной продукции в Екатеринбурге"
+      },
+      "region_match": "confirmed",
+      "region_evidence": {
+        "value": "Поскольку наша компания является лучшим поставщиком рыбной продукции в Екатеринбурге",
+        "source_url": "https://morbereg.ru/",
+        "quote": "Поскольку наша компания является лучшим поставщиком рыбной продукции в Екатеринбурге"
+      },
+      "phones": [
+        {
+          "value": "83433180010",
+          "source_url": "https://morbereg.ru/",
+          "quote": "tel:83433180010"
+        },
+        {
+          "value": "+7 982 751-55-55",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "+7 982 751-55-55"
+        }
+      ],
+      "emails": [
+        {
+          "value": "info@morbereg.ru",
+          "source_url": "https://morbereg.ru/contacts/",
+          "quote": "Электронный адрес info@morbereg.ru"
+        }
+      ],
+      "contact_form": {
+        "value": "https://morbereg.ru/contacts/",
+        "source_url": "https://morbereg.ru/",
+        "quote": "Ссылка: Контакты https://morbereg.ru/contacts/"
+      },
+      "address": {
+        "value": "Екатеринбург, улица Халтурина, 69, место П-4, П-5; Екатеринбург, ЕКАД, 3-й км, 6",
+        "source_url": "https://morbereg.ru/contacts/",
+        "quote": "Екатеринбург, улица Халтурина, 69, место П-4, П-5"
+      },
+      "delivery": {
+        "value": "Доставка по городу бесплатная от 3000₽, отдалённые районы — свыше 7000₽; пн-пт после 17:00, суббота после 15:00",
+        "source_url": "https://morbereg.ru/contacts/",
+        "quote": "Доставка по городу бесплатная от 3000₽. Отдаленные районы - свыше 7000₽"
+      },
+      "service_regions": {
+        "value": "Доставка по городу (Екатеринбург) и отдалённые районы",
+        "source_url": "https://morbereg.ru/contacts/",
+        "quote": "Доставка по городу бесплатная от 3000₽. Отдаленные районы - свыше 7000₽"
+      },
+      "minimum_order": null,
+      "price": null,
+      "certificates": null
+    },
+    "checked_at": "2026-12-02T06:01:16.661413+00:00",
+    "pages": [
+      "https://morbereg.ru/",
+      "https://morbereg.ru/contacts/"
+    ],
+    "warnings": [
+      "registration_name: удалён факт без подтверждения на загруженной странице",
+      "Карточка получена при отдельной проверке по прямой ссылке; это не результат автоматического поиска."
+    ],
+    "extraction_model": "baidu/ernie-5.5-flash-preview:free",
+    "extraction_models": [
+      "baidu/ernie-5.5-flash-preview:free"
+    ],
+    "extraction_id": "57c9a348-868f-4066-bdea-1e38df5f8e10",
+    "extraction_parts": 2
+  },
+  "loaded_pages": [
+    "https://morbereg.ru/",
+    "https://morbereg.ru/contacts/"
+  ],
+  "elapsed_seconds": 13.4,
+  "calls": [
+    {
+      "part": 1,
+      "estimated_input_tokens": 18613,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 3658,
+      "completion_tokens": 301
+    },
+    {
+      "part": 2,
+      "estimated_input_tokens": 11413,
+      "status": "ok",
+      "model": "baidu/ernie-5.5-flash-preview:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 2686,
+      "completion_tokens": 660
+    }
+  ]
+}

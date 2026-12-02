@@ -98,6 +98,7 @@ class CollectionService:
                     "errors": [],
                     "deadline": deadline,
                     "search_blocked": False,
+                    "provider_blocked": False,
                     "search_queries": [],
                     "rejected_results": [],
                 },
@@ -124,6 +125,8 @@ class CollectionService:
             suitable = sum(card.status == "suitable" for card in result.cards)
             if suitable >= target:
                 result.stopped_reason = "Достигнуто целевое число подтверждённых поставщиков."
+            elif final.get("provider_blocked"):
+                result.stopped_reason = "API ограничил запросы или исчерпана квота. Сбор остановлен; полученные карточки сохранены. Повторите позже."
             elif final.get("search_blocked"):
                 result.stopped_reason = (
                     "DuckDuckGo ограничил автоматический поиск. Это не означает, что поставщиков нет."

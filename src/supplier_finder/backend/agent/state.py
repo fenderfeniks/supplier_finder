@@ -16,6 +16,7 @@ class CollectionState(TypedDict):
     errors: list[str]
     deadline: float
     search_blocked: bool
+    provider_blocked: bool
     search_queries: list[str]
     rejected_results: list[dict[str, str]]
     active: Candidate | None

@@ -10,6 +10,10 @@ class ProviderError(RuntimeError):
     """Safe user-facing error; never contains response bodies, keys or request URLs."""
 
 
+class ProviderRateLimitError(ProviderError):
+    """A 429 stops the run instead of exhausting more provider requests."""
+
+
 def post_json(
     endpoint: str,
     headers: dict,
@@ -37,7 +41,11 @@ def post_json(
                             content.extend(chunk)
                             if len(content) > runtime.provider_max_response_bytes:
                                 raise ProviderError(f"{name}: ответ превышает допустимый размер.")
-            if status_code in (429, 500, 502, 503, 504):
+            if status_code == 429:
+                raise ProviderRateLimitError(
+                    f"{name}: достигнут лимит запросов или квота API (429). Повторите позже."
+                )
+            if status_code in (500, 502, 503, 504):
                 if attempt + 1 < runtime.provider_attempts:
                     time.sleep(min(runtime.retry_delay_seconds, max(0, deadline - time.monotonic())))
                     continue

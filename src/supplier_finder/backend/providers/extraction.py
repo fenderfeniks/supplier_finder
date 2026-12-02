@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from supplier_finder.backend.domain.models import Page, SupplierExtraction
 from supplier_finder.backend.extraction.context import estimate_tokens, plan_parts
 from supplier_finder.backend.extraction.merge import merge_parts
-from supplier_finder.backend.providers.http import ProviderError, post_json
+from supplier_finder.backend.providers.http import ProviderError, ProviderRateLimitError, post_json
 from supplier_finder.backend.validation.rules import validate_extraction
 from supplier_finder.config.settings import ROOT, Settings
 
@@ -26,6 +26,7 @@ class LLMExtractor:
         self.last_parts_count = 0
         self.last_warnings: list[str] = []
         self.last_incomplete = False
+        self.last_rate_limited = False
         self.last_calls: list[dict] = []
         self.template = (ROOT / settings.llm.prompt_file).read_text(encoding="utf-8")
 
@@ -58,6 +59,7 @@ class LLMExtractor:
         self.last_parts_count = 0
         self.last_warnings = []
         self.last_incomplete = False
+        self.last_rate_limited = False
         self.last_calls = []
 
         def fits(page):
@@ -85,6 +87,13 @@ class LLMExtractor:
                 clean, warnings = validate_extraction(data, [page])
                 self.last_warnings.extend(warnings)
                 parts.append(clean)
+            except ProviderRateLimitError as exc:
+                self.last_rate_limited = True
+                self.last_incomplete = True
+                self.last_warnings.append(str(exc))
+                if not parts:
+                    raise
+                break
             except OutputTruncatedError as exc:
                 if depth < cfg.llm.split_retry_depth and len(page.text) >= 2 * cfg.llm.min_chunk_chars:
                     middle = len(page.text) // 2

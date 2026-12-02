@@ -7,7 +7,7 @@ from supplier_finder.backend.agent.state import CollectionState
 from supplier_finder.backend.crawling.urls import domain_key
 from supplier_finder.backend.discovery.filters import SourceFilter
 from supplier_finder.backend.discovery.queries import queries_for_round
-from supplier_finder.backend.providers.http import ProviderError
+from supplier_finder.backend.providers.http import ProviderError, ProviderRateLimitError
 from supplier_finder.backend.providers.search import SearchBlockedError
 from supplier_finder.backend.validation.rules import make_card
 from supplier_finder.config.settings import Settings
@@ -30,6 +30,7 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
         candidates = []
         errors = list(state["errors"])
         blocked = False
+        provider_blocked = False
         queries = list(state.get("search_queries", []))
         rejected = list(state.get("rejected_results", []))
         known = set(state.get("excluded_known_domains", []))
@@ -47,6 +48,10 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
                     if candidate.domain not in seen and len(seen) < settings.search.max_sites:
                         seen.add(candidate.domain)
                         candidates.append(candidate)
+            except ProviderRateLimitError as exc:
+                errors.append(str(exc))
+                provider_blocked = True
+                break
             except SearchBlockedError as exc:
                 errors.append(str(exc))
                 blocked = True
@@ -61,6 +66,7 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
             "candidates": candidates,
             "errors": errors,
             "search_blocked": blocked,
+            "provider_blocked": provider_blocked,
             "search_queries": queries,
             "rejected_results": rejected,
         }
@@ -68,7 +74,7 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
     def select_node(state: CollectionState) -> dict:
         candidates = list(state["candidates"])
         active = None
-        if not enough(state) and not timed_out(state):
+        if not enough(state) and not timed_out(state) and not state.get("provider_blocked", False):
             while candidates:
                 candidate = candidates.pop(0)
                 if candidate.domain not in state["processed_domains"]:
@@ -92,6 +98,7 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
         if (
             enough(state)
             or state.get("search_blocked", False)
+            or state.get("provider_blocked", False)
             or timed_out(state)
             or state["round"] >= settings.search.max_rounds
             or len(state["seen_domains"]) >= settings.search.max_sites
@@ -141,7 +148,13 @@ def build_graph(settings: Settings, search, crawler, extractor, repository, prog
         progress(f"Извлекаем факты: {domain_key(state['pages'][0].url)}")
         try:
             data = extractor.extract(state["pages"], state["category"], state["region"], state["deadline"])
-            return {"extraction": data}
+            return {"extraction": data, "provider_blocked": getattr(extractor, "last_rate_limited", False)}
+        except ProviderRateLimitError as exc:
+            return {
+                "errors": [*state["errors"], f"{state['active'].domain}: {exc}"],
+                "extraction": None,
+                "provider_blocked": True,
+            }
         except ProviderError as exc:
             return {"errors": [*state["errors"], f"{state['active'].domain}: {exc}"], "extraction": None}
 

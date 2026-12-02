@@ -87,6 +87,7 @@ class LLMConfig(ConfigModel):
     provider: Literal["openrouter", "openai_compatible"]
     base_url: str
     model: str
+    fallback_models: list[str] = Field(default_factory=list, max_length=3)
     free_only: bool
     response_format: Literal["json_schema", "json_object", "prompt"]
     require_parameters: bool
@@ -164,6 +165,12 @@ class Settings(ConfigModel):
             or not (self.llm.model.endswith(":free") or self.llm.model == "openrouter/free")
         ):
             return "В режиме free_only разрешена только бесплатная модель OpenRouter (:free)."
+        if self.llm.fallback_models and self.llm.provider != "openrouter":
+            return "Резервные модели поддерживаются только для OpenRouter."
+        if self.llm.free_only and any(
+            not (model.endswith(":free") or model == "openrouter/free") for model in self.llm.fallback_models
+        ):
+            return "В режиме free_only резервные модели также должны быть бесплатными (:free)."
         return ""
 
     def storage_url(self) -> str:

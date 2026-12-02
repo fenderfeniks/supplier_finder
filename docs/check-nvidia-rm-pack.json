@@ -1,0 +1,104 @@
+{
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "url": "https://rm-pack.ru/",
+  "card": {
+    "domain": "rm-pack.ru",
+    "website": "https://rm-pack.ru/",
+    "category": "packaging",
+    "requested_region": "Екатеринбург",
+    "status": "suitable",
+    "reasons": [
+      "Подтверждены категория, регион и хотя бы один канал связи"
+    ],
+    "data": {
+      "registration_name": {
+        "value": "Компания Расходные материалы",
+        "source_url": "https://rm-pack.ru/",
+        "quote": "Компания Расходные материалы работает с 1999 года, поставляя упаковку, одноразовую посуду и расходные материалы для бизнеса."
+      },
+      "category_match": "confirmed",
+      "category_evidence": {
+        "value": "В нашем ассортименте представлены пищевая упаковка, одноразовая посуда, бытовая химия и сопутствующие товары российских и зарубежных производителей.",
+        "source_url": "https://rm-pack.ru/",
+        "quote": "В нашем ассортименте представлены пищевая упаковка, одноразовая посуда, бытовая химия и сопутствующие товары российских и зарубежных производителей."
+      },
+      "region_match": "confirmed",
+      "region_evidence": {
+        "value": "Выставочный зал Екатеринбург, ул. Аппаратная, 7 Выписка и получение товара Екатеринбург, ул. Черняховского, 106",
+        "source_url": "https://rm-pack.ru/contacts/",
+        "quote": "Выставочный зал Екатеринбург, ул. Аппаратная, 7 Выписка и получение товара Екатеринбург, ул. Черняховского, 106"
+      },
+      "phones": [
+        {
+          "value": "+7 (800) 333-07-08",
+          "source_url": "https://rm-pack.ru/",
+          "quote": "+7 (800) 333-07-08"
+        },
+        {
+          "value": "+7 (343) 384-07-08",
+          "source_url": "https://rm-pack.ru/",
+          "quote": "+7 (343) 384-07-08"
+        }
+      ],
+      "emails": [
+        {
+          "value": "info@rm-pack.ru",
+          "source_url": "https://rm-pack.ru/",
+          "quote": "info@rm-pack.ru"
+        }
+      ],
+      "contact_form": null,
+      "address": {
+        "value": "Екатеринбург, ул. Аппаратная, 7 (выставочный зал); Екатеринбург, ул. Черняховского, 106 (выписка и получение товара)",
+        "source_url": "https://rm-pack.ru/",
+        "quote": "Выставочный зал Екатеринбург, ул. Аппаратная, 7 Выписка и получение товара Екатеринбург, ул. Черняховского, 106"
+      },
+      "delivery": null,
+      "service_regions": null,
+      "minimum_order": null,
+      "price": {
+        "value": "Крышка для стакана (d-90 мм) с питейником желтая МАТОВАЯ Talgon (50/800 шт.) — 2,98 руб.",
+        "source_url": "https://rm-pack.ru/",
+        "quote": "2.98 руб. Крышка для стакана (d-90 мм) с питейником желтая МАТОВАЯ Talgon (50/800 шт.)"
+      },
+      "certificates": null
+    },
+    "checked_at": "2026-12-02T06:29:41.090881+00:00",
+    "pages": [
+      "https://rm-pack.ru/",
+      "https://rm-pack.ru/contacts/"
+    ],
+    "warnings": [
+      "region_evidence: удалён факт без подтверждения на загруженной странице",
+      "delivery: удалён факт без подтверждения на загруженной странице",
+      "registration_name: удалён факт без подтверждения на загруженной странице",
+      "category_evidence: удалён факт без подтверждения на загруженной странице"
+    ],
+    "extraction_model": "",
+    "extraction_models": [],
+    "extraction_id": "",
+    "extraction_parts": 0
+  },
+  "incomplete": false,
+  "calls": [
+    {
+      "part": 1,
+      "estimated_input_tokens": 17960,
+      "status": "ok",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 4026,
+      "completion_tokens": 774
+    },
+    {
+      "part": 2,
+      "estimated_input_tokens": 17451,
+      "status": "ok",
+      "model": "nvidia/nemotron-3.5-super-vl:free",
+      "finish_reason": "stop",
+      "prompt_tokens": 3900,
+      "completion_tokens": 1348
+    }
+  ],
+  "elapsed_seconds": 17.8
+}

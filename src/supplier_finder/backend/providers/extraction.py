@@ -148,6 +148,9 @@ class LLMExtractor:
         elif cfg.llm.response_format != "prompt":
             payload["response_format"] = {"type": cfg.llm.response_format}
         if cfg.llm.provider == "openrouter":
+            if cfg.llm.fallback_models:
+                payload.pop("model")
+                payload["models"] = list(dict.fromkeys([cfg.llm.model, *cfg.llm.fallback_models]))
             payload["reasoning"] = {"enabled": cfg.llm.reasoning_enabled}
             payload["provider"] = {"require_parameters": cfg.llm.require_parameters}
             if cfg.llm.free_only:

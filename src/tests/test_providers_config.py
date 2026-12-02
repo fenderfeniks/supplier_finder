@@ -38,6 +38,30 @@ def test_paid_model_rejected_before_request(settings):
         LLMExtractor(settings).extract(sample_pages(), "fish", "Екатеринбург", time.monotonic() + 10)
 
 
+def test_paid_fallback_rejected_before_request(settings):
+    settings.llm.fallback_models = ["vendor/paid-model"]
+    with pytest.raises(ProviderError, match="резервные"):
+        LLMExtractor(settings).extract(sample_pages(), "fish", "Екатеринбург", time.monotonic() + 10)
+
+
+def test_free_fallback_order_and_actual_model_are_recorded(monkeypatch, settings):
+    settings.llm.fallback_models = ["nvidia/nemotron-3.5-super-vl:free", settings.llm.model]
+
+    def fake_post(endpoint, headers, payload, **kwargs):
+        assert payload["models"] == [settings.llm.model, "nvidia/nemotron-3.5-super-vl:free"]
+        assert "model" not in payload
+        assert payload["provider"]["max_price"] == {"prompt": 0, "completion": 0, "request": 0}
+        return {
+            "model": "nvidia/nemotron-3.5-super-vl:free",
+            "choices": [{"message": {"content": sample_data().model_dump_json()}}],
+        }
+
+    monkeypatch.setattr("supplier_finder.backend.providers.extraction.post_json", fake_post)
+    extractor = LLMExtractor(settings)
+    extractor.extract(sample_pages(), "fish", "Екатеринбург", time.monotonic() + 10)
+    assert extractor.last_models == ["nvidia/nemotron-3.5-super-vl:free"]
+
+
 def test_unselected_model_blocks_collection(settings):
     settings.llm.model = ""
     assert "Выберите модель" in settings.model_issue()
